@@ -222,7 +222,8 @@ if [[ -z "${clst_interpreter}" ]] ; then
 				rm -f "${extrapart}"
 				dd if=/dev/zero of="${extrapart}" bs=1k count="${2}"
 				# TODO: allow setting different fs type
-				mkfs.xfs "${extrapart}"
+				mkfs.xfs ${clst_livecd_iso_extra_partition_overlay:+-p "${clst_livecd_iso_extra_partition_overlay}"} \
+					"${extrapart}" || die "Cannot make extra partition filesystem"
 				# 1=ESP, 2=HFS+, so 3 is first available partition
 				extra_opts+=(
 					"-append_partition"
