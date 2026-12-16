@@ -191,6 +191,12 @@ when the ISO image is used as (USB) disk image. This option has no
 effect (other then making the ISO image larger) when the ISO is burned
 to an optical medium.
 
+*livecd/iso_extra_partition_overlay*::
+Copies a directory to the storage parition from the Host.
+File ownership and permission from the directory are kept intact.
+Requires *livecd/iso_extra_partition*, which must belarge enough to hold
+the files.
+
 *livecd/plymouth*::
 Set by using the Plymouth theme directory in /usr/share/plymouth/themes
 name. This will include a bootsplash in live media

@@ -28,6 +28,7 @@ class livecd_stage2(StageBase):
         "livecd/grub_timeout",
         "livecd/iso",
         "livecd/iso_extra_partition",
+        "livecd/iso_extra_partition_overlay",
         "livecd/linuxrc",
         "livecd/modblacklist",
         "livecd/motd",
