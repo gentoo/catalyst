@@ -174,11 +174,16 @@ if [[ ${distkernel} = "yes" ]] ; then
 
   dracut "${DRACUT_ARGS[@]}" || exit 1
 
+  # Modify uki permissions, if created with --uefi dracut flag
+  chmod 644 /boot/EFI/Linux/linux*.efi
+ 
   # Create minkernel package to mimic genkernel's behaviour
-  cd /boot
-  tar jcvf /tmp/kerncache/${kname}-kernel-initrd-${clst_version_stamp}.tar.bz2 System.map* config* initramfs* vmlinuz* vmlinux*
-  cd /
+  pushd /boot >/dev/null
+  tar jcvf /tmp/kerncache/${kname}-kernel-initrd-${clst_version_stamp}.tar.bz2 System.map* config* initramfs* vmlinuz* vmlinux* EFI/Linux/linux*.efi
+  popd >/dev/null
+  pushd / >/dev/null
   tar jcvf /tmp/kerncache/${kname}-modules-${clst_version_stamp}.tar.bz2 lib/modules
+  popd >/dev/null
 
 else
   if [[ -n ${clst_kextraversion} ]]; then
