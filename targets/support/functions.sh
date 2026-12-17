@@ -88,6 +88,10 @@ extract_kernels() {
 		then
 			mv ${1}/vmlinux-* ${1}/${x}
 		fi
+		if [ -e ${1}/EFI/Linux/linux*.efi ]
+		then
+			mv ${1}/EFI/Linux/linux*.efi ${1}/EFI/Linux/${x}.efi
+		fi
 
 		# change initrd name from "initrd" to "gentoo.igz", for example
 		if [ -e ${1}/initrd-* ]
